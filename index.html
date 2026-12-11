@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Список задач</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <h1 class="app__title">Задачи</h1>
+        <p class="app__subtitle" id="tasks-counter">0 активных задач</p>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Переключить тему" title="Сменить тему">
+        🌙
+      </button>
+    </header>
+
+    <form class="task-form" id="task-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        class="task-form__input"
+        placeholder="Что нужно сделать?"
+        maxlength="140"
+        required
+      />
+      <button type="submit" class="task-form__btn">Добавить</button>
+    </form>
+
+    <div class="controls">
+      <div class="filters" role="tablist" aria-label="Фильтр задач">
+        <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+        <button type="button" class="filter-btn" data-filter="active">Активные</button>
+        <button type="button" class="filter-btn" data-filter="completed">Выполненные</button>
+      </div>
+      <button type="button" class="clear-btn" id="clear-completed">Очистить выполненные</button>
+    </div>
+
+    <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p class="empty-state__title">Список пуст</p>
+      <p class="empty-state__text">Добавьте первую задачу выше, и она сохранится в браузере.</p>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
